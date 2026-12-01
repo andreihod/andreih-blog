@@ -1,0 +1,41 @@
+---
+import { site } from "../data/site";
+
+const year = new Date().getFullYear();
+---
+
+<div class="footer">
+  <span class="muted">© {year}</span>
+  <div class="links">
+    <a href={site.links.github} rel="me">github</a>
+    <a href={site.links.x} rel="me">x</a>
+    <a href="/rss.xml">rss</a>
+  </div>
+</div>
+
+<style>
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-top: 140px;
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 16px;
+  }
+
+  .links {
+    display: flex;
+    gap: 24px;
+  }
+
+  .links a:hover {
+    color: var(--accent);
+  }
+
+  @media (max-width: 720px) {
+    .footer {
+      padding-top: 96px;
+    }
+  }
+</style>

@@ -1,5 +1,7 @@
 ---
 title: Plotting a line chart with Rust's GTK+3 bindings
+emphasis: GTK+3
+description: A short guide to plotting a basic line chart in Rust with the GTK+3 bindings and Cairo.
 date: 2020-06-08
 tags:
   - Rust
@@ -8,17 +10,17 @@ tags:
 
 Since I discovered that there was bindings of GTK+3 in Rust I got excited to build something with it. After looking some examples, I thought it would be fun to build a line chart plotter. I ended up learning a lot, so I'll guide you in this post how to plot a very basic line chart using GTK and Cairo.
 
-### Requirements
+## Requirements
 
 First things first.
 
 Make sure you have [GTK+3 installed](https://www.gtk.org/docs/installations/), chances are that if you're in a linux distro with GNOME you're already good to go and don't need to do anything. I didn't test this tutorial at Windows or MacOS, but theoretically it should work.
 
-### Let's get started
+## Let's get started
 
 We'll need to use `gtk`, `gio`, and [cairo (the graphics library)](https://www.cairographics.org/documentation/) crates in this project, so edit your `cargo.toml` file adding these dependencies:
 
-```toml
+```toml title="Cargo.toml"
 [dependencies]
 gio = "^0"
 gtk = "^0"
@@ -27,7 +29,7 @@ cairo-rs = "^0"
 
 Now with the setup done, let's create and run our GTK application that will hold the graphics. The `draw` function will handle the drawing of the chart and it receives the app, the x and y axis as parameters.
 
-```rust
+```rust title="src/main.rs"
 use gio::prelude::*;
 use gtk::prelude::*;
 use std::env::args;
@@ -158,6 +160,6 @@ Awesome, now just run `cargo run` and you'll be gifted with this beauty:
 
 ![Our amazing line chart](/line_chart.png)
 
-### Conclusion
+## Conclusion
 
 Playing with GTK bindings in Rust is super simple and straightforward. It's exciting that developers now can build complex GUI interfaces with the power of GTK and the speed and correctness of the Rust programming language.

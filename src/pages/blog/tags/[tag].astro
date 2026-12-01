@@ -1,0 +1,44 @@
+---
+import Base from "../../../layouts/Base.astro";
+import PostList from "../../../components/PostList.astro";
+import TagCloud from "../../../components/TagCloud.astro";
+import { getPosts, tagCounts, tagSlug, type Post } from "../../../lib/posts";
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return tagCounts(posts).map(({ tag, slug }) => ({
+    params: { tag: slug },
+    props: {
+      tag,
+      all: posts,
+      tagged: posts.filter((post) => post.data.tags.some((t) => tagSlug(t) === slug)),
+    },
+  }));
+}
+
+interface Props {
+  tag: string;
+  all: Post[];
+  tagged: Post[];
+}
+
+const { tag, all, tagged } = Astro.props;
+---
+
+<Base title={`#${tag}`} description={`Posts by Andrei Hodecker tagged #${tag}.`}>
+  <div class="column">
+    <header class="page-header tag-header">
+      <p class="label" style="margin:0">Tag</p>
+      <h1 class="display">Posts tagged <em>#{tag}</em>.</h1>
+      <TagCloud posts={all} active={Astro.params.tag} />
+    </header>
+
+    <PostList posts={tagged} />
+  </div>
+</Base>
+
+<style>
+  .tag-header {
+    padding-top: 120px;
+  }
+</style>

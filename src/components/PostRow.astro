@@ -1,0 +1,71 @@
+---
+import Dither from "./Dither.astro";
+import { postSeed, postUrl, formatLong, splitTitle, type Post } from "../lib/posts";
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const [before, emphasis, after] = splitTitle(post.data.title, post.data.emphasis);
+---
+
+<a class="row" href={postUrl(post)} data-dither-host>
+  <Dither class="thumb" seed={postSeed(post)} width={192} height={120} cols={160} interactive />
+  <span class="text">
+    <time class="date" datetime={post.data.date.toISOString()}>{formatLong(post.data.date)}</time>
+    <span class="title">{before}{emphasis && <em>{emphasis}</em>}{after}</span>
+  </span>
+</a>
+
+<style>
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    padding: 14px 0;
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .date {
+    font-family: var(--mono);
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--muted);
+  }
+
+  .title {
+    font-size: 28px;
+    line-height: 34px;
+    letter-spacing: -0.015em;
+    transition: color 200ms ease;
+  }
+
+  .row:hover .title,
+  .row:focus-visible .title {
+    color: var(--accent);
+  }
+
+  @media (max-width: 560px) {
+    .row {
+      gap: 18px;
+      align-items: flex-start;
+    }
+
+    .row :global(.thumb) {
+      width: 112px !important;
+      height: 70px !important;
+    }
+
+    .title {
+      font-size: 21px;
+      line-height: 27px;
+    }
+  }
+</style>

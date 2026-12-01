@@ -1,0 +1,109 @@
+---
+import Base from "../layouts/Base.astro";
+import { site } from "../data/site";
+---
+
+<Base title="About" description="A little about Andrei Hodecker, a software engineer from Brazil working mostly on backends, in Rust and Ruby.">
+  <div class="column">
+    <header class="page-header">
+      <p class="label" style="margin:0">About</p>
+      <h1 class="display">A little about <em>me</em>.</h1>
+    </header>
+
+    <div class="bio">
+      <p>
+        I'm Andrei, a software engineer from Brazil. I've built backends, web apps and Android apps, and I like
+        building products that people enjoy using.
+      </p>
+      <p>
+        I've spent the last several years in fintech. At Magnetis I worked mostly on the backend of an investment
+        platform. At Bipa I joined as the first employee and helped the company grow to more than 40 people, working
+        across the Android app, the APIs and the team behind them.
+      </p>
+      <p>This is my blog, where I write about things I've learned while building software.</p>
+    </div>
+
+    <dl class="facts">
+      <div>
+        <dt class="label">Now</dt>
+        <dd>Staff engineer at Ubiminds, working on healthcare data pipelines in Rust and Ruby.</dd>
+      </div>
+      <div>
+        <dt class="label">Interests</dt>
+        <dd>Rust, backend and data systems, agentic coding, open source.</dd>
+      </div>
+      <div>
+        <dt class="label">Off-screen</dt>
+        <dd>Running, boxing.</dd>
+      </div>
+      <div>
+        <dt class="label">Elsewhere</dt>
+        <dd>
+          <a class="link" href={site.links.github} rel="me">GitHub</a> · <a class="link" href={site.links.x} rel="me"
+            >X</a
+          > · <a class="link" href="/resume/">Resume</a>
+        </dd>
+      </div>
+      <div>
+        <dt class="label">Colophon</dt>
+        <dd>Set in Fraunces and Geist Mono. Built with Astro.</dd>
+      </div>
+    </dl>
+  </div>
+</Base>
+
+<style>
+  .bio {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding-bottom: 72px;
+    font-size: 21px;
+    line-height: 34px;
+  }
+
+  .bio p {
+    margin: 0;
+  }
+
+  .facts {
+    margin: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .facts div {
+    display: flex;
+    gap: 24px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .facts dt {
+    flex-shrink: 0;
+    width: 160px;
+    padding-top: 6px;
+  }
+
+  .facts dd {
+    margin: 0;
+    font-size: 19px;
+    line-height: 28px;
+  }
+
+  @media (max-width: 560px) {
+    .bio {
+      font-size: 19px;
+      line-height: 31px;
+    }
+
+    .facts div {
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .facts dt {
+      width: auto;
+      padding-top: 0;
+    }
+  }
+</style>

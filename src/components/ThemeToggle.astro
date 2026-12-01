@@ -1,0 +1,48 @@
+<button class="theme-toggle" type="button" aria-label="Switch colour theme" title="Switch colour theme">
+  <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+    <circle cx="7" cy="7" r="6" fill="none" stroke="currentColor" stroke-width="1.25"></circle>
+    <path d="M7 1 A6 6 0 0 0 7 13 Z" fill="currentColor"></path>
+  </svg>
+</button>
+
+<style>
+  .theme-toggle {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    margin: -7px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--text);
+    cursor: pointer;
+  }
+
+  .theme-toggle path {
+    transform-origin: 7px 7px;
+    transition: transform 300ms ease;
+  }
+
+  :global([data-theme="dark"]) .theme-toggle path {
+    transform: scaleX(-1);
+  }
+</style>
+
+<script>
+  const root = document.documentElement;
+
+  for (const button of document.querySelectorAll<HTMLButtonElement>(".theme-toggle")) {
+    button.addEventListener("click", () => {
+      const next = root.dataset.theme === "dark" ? "light" : "dark";
+      root.dataset.theme = next;
+      localStorage.setItem("theme", next);
+    });
+  }
+
+  // Follow the system setting until the visitor picks a theme.
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (event) => {
+    if (localStorage.getItem("theme")) return;
+    root.dataset.theme = event.matches ? "dark" : "light";
+  });
+</script>

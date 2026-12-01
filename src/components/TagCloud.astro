@@ -1,0 +1,54 @@
+---
+import { tagCounts, type Post } from "../lib/posts";
+
+interface Props {
+  posts: Post[];
+  /** Slug of the tag being viewed, if any. */
+  active?: string;
+}
+
+const { posts, active } = Astro.props;
+const tags = tagCounts(posts);
+---
+
+{
+  tags.length > 0 && (
+    <nav class="tags" aria-label="Browse by tag">
+      <a href="/blog/" aria-current={active ? undefined : "page"}>
+        all
+      </a>
+      {tags.map(({ tag, slug }) => (
+        <a href={`/blog/tags/${encodeURIComponent(slug)}/`} aria-current={slug === active ? "page" : undefined}>
+          #{tag}
+        </a>
+      ))}
+    </nav>
+  )
+}
+
+<style>
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    padding-top: 8px;
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 16px;
+  }
+
+  .tags a {
+    color: var(--muted);
+    transition: color 150ms ease;
+  }
+
+  .tags a:hover {
+    color: var(--text);
+  }
+
+  .tags a[aria-current="page"] {
+    color: var(--accent);
+    text-decoration: underline 1px currentColor;
+    text-underline-offset: 5px;
+  }
+</style>

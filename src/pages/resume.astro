@@ -1,0 +1,297 @@
+---
+import Base from "../layouts/Base.astro";
+import { resume } from "../data/resume";
+---
+
+<Base title="Resume" description="Andrei Hodecker's resume: Staff Software Engineer, Rust, Ruby, Kotlin and Android.">
+  <div class="column">
+    <header class="resume-header">
+      <p class="label" style="margin:0">Resume</p>
+      <p class="headline mono muted">{resume.headline}</p>
+      <p class="intro">{resume.intro}</p>
+    </header>
+
+    <section class="section" aria-labelledby="experience">
+      <h2 class="label section-label" id="experience">Experience</h2>
+      {
+        resume.experience.map((job) => (
+          <article class="entry">
+            <div class="head">
+              <div class="line">
+                <h3 class="name">{job.company}</h3>
+                <span class="aside">{job.period}</span>
+              </div>
+              <div class="line">
+                <p class="role">{job.role}</p>
+                <span class="aside">{job.location}</span>
+              </div>
+            </div>
+            <p class="summary">{job.summary}</p>
+            <ul class="highlights">
+              {job.highlights.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+            {job.stack && <p class="stack">{job.stack}</p>}
+          </article>
+        ))
+      }
+    </section>
+
+    <section class="section" aria-labelledby="projects">
+      <h2 class="label section-label" id="projects">Side projects</h2>
+      {
+        resume.projects.map((project) => (
+          <article class="entry compact">
+            <div class="line">
+              <h3 class="name">
+                {project.href ? (
+                  <a class="link" href={project.href}>
+                    {project.name}
+                  </a>
+                ) : (
+                  project.name
+                )}
+              </h3>
+              <span class="aside">{project.meta}</span>
+            </div>
+            <p class="summary">{project.summary}</p>
+          </article>
+        ))
+      }
+    </section>
+
+    <section class="section" aria-labelledby="education">
+      <h2 class="label section-label" id="education">Education</h2>
+      {
+        resume.education.map((item) => (
+          <article class="entry compact">
+            <div class="head">
+              <div class="line">
+                <h3 class="name">{item.school}</h3>
+                <span class="aside">{item.year}</span>
+              </div>
+              <div class="line">
+                <p class="role">{item.degree}</p>
+                <span class="aside">{item.location}</span>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </section>
+
+    <section class="section toolkit" aria-labelledby="toolkit">
+      <h2 class="label section-label" id="toolkit">Toolkit</h2>
+      <dl>
+        {
+          resume.toolkit.map(([term, value]) => (
+            <div>
+              <dt class="mono muted">{term}</dt>
+              <dd>
+                {typeof value === "string" ? (
+                  value
+                ) : (
+                  <ul class="credentials">
+                    {value.map((item) => (
+                      <li>
+                        <a class="link" href={item.href} rel="noopener">
+                          {item.label}
+                        </a>
+                        <span class="muted">, {item.detail}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .resume-header {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 120px 0 56px;
+  }
+
+  .headline {
+    margin: 0;
+    font-size: 14px;
+    line-height: 22px;
+  }
+
+  .intro {
+    max-width: 600px;
+    margin: 8px 0 0;
+    font-size: 19px;
+    line-height: 30px;
+  }
+
+  .section {
+    padding-bottom: 40px;
+  }
+
+  .section + .section {
+    padding-top: 24px;
+  }
+
+  .section h2 {
+    margin: 0;
+    padding-bottom: 4px;
+    font-weight: 400;
+  }
+
+  .entry {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .entry.compact {
+    gap: 8px;
+    padding: 24px 0;
+  }
+
+  .head {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .line {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 24px;
+  }
+
+  .name {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 28px;
+  }
+
+  .role {
+    margin: 0;
+    font-size: 17px;
+    font-style: italic;
+    line-height: 26px;
+    color: var(--accent);
+  }
+
+  .aside {
+    flex-shrink: 0;
+    font-family: var(--mono);
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--muted);
+  }
+
+  .summary {
+    margin: 0;
+    font-size: 16px;
+    line-height: 26px;
+    color: var(--muted);
+  }
+
+  .highlights {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 16px;
+    line-height: 26px;
+  }
+
+  .highlights li {
+    display: flex;
+    gap: 10px;
+  }
+
+  .highlights li::before {
+    content: "—";
+    flex-shrink: 0;
+    width: 14px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+  }
+
+  .stack {
+    margin: 0;
+    font-family: var(--mono);
+    font-size: 12px;
+    line-height: 20px;
+    color: var(--muted);
+  }
+
+  .credentials {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .toolkit dl {
+    margin: 0;
+  }
+
+  .toolkit dl div {
+    display: flex;
+    gap: 24px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .toolkit dt {
+    flex-shrink: 0;
+    width: 140px;
+    padding-top: 5px;
+    font-size: 12px;
+    line-height: 16px;
+  }
+
+  .toolkit dd {
+    margin: 0;
+    font-size: 16px;
+    line-height: 26px;
+  }
+
+  @media (max-width: 560px) {
+    .resume-header {
+      padding-top: 88px;
+    }
+
+    .line {
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .head {
+      gap: 6px;
+    }
+
+    .toolkit dl div {
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .toolkit dt {
+      width: auto;
+      padding-top: 0;
+    }
+  }
+</style>
