@@ -6,6 +6,7 @@ export const site = {
   links: {
     github: "https://github.com/andreihod",
     x: "https://x.com/andreihdkr",
+    linkedin: "https://www.linkedin.com/in/andreihod",
   },
 };
 

@@ -1,13 +1,20 @@
 ---
 import Base from "../layouts/Base.astro";
 import { resume } from "../data/resume";
+import { site } from "../data/site";
 ---
 
 <Base title="Resume" description="Andrei Hodecker's resume: Staff Software Engineer, Rust, Ruby, Kotlin and Android.">
   <div class="column">
     <header class="resume-header">
       <p class="label" style="margin:0">Resume</p>
-      <p class="headline mono muted">{resume.headline}</p>
+      <p class="headline mono">
+        <span class="muted">{resume.headline}</span>
+        <span class="profiles">
+          <a class="link" href={site.links.github} rel="me">GitHub</a>
+          <a class="link" href={site.links.linkedin} rel="me">LinkedIn</a>
+        </span>
+      </p>
       <p class="intro">{resume.intro}</p>
     </header>
 
@@ -121,9 +128,17 @@ import { resume } from "../data/resume";
   }
 
   .headline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
     margin: 0;
     font-size: 14px;
     line-height: 22px;
+  }
+
+  .profiles {
+    display: flex;
+    gap: 16px;
   }
 
   .intro {
