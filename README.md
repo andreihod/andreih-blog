@@ -49,4 +49,4 @@ Each post gets an abstract dithered image, drawn on a canvas from a seed. The se
 
 ## License
 
-See [LICENSE](LICENSE) for the code. The posts and other writing are mine; please ask before republishing them.
+The code is under the [MIT license](LICENSE). The posts, page text and resume are mine, all rights reserved; please ask before republishing them.
