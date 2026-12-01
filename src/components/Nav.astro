@@ -1,0 +1,100 @@
+---
+import { nav, site } from "../data/site";
+import ThemeToggle from "./ThemeToggle.astro";
+
+const path = Astro.url.pathname;
+const isActive = (href: string) => {
+  return path.startsWith(href.replace(/\/$/, ""));
+};
+---
+
+<nav class="nav" aria-label="Main">
+  <a class="logo" href="/">{site.title}</a>
+  <div class="links">
+    {
+      nav.map(({ href, label }) => {
+        const active = isActive(href);
+        return (
+          <a href={href} aria-current={active ? "page" : undefined}>
+            {label}
+            {active && <span class="indicator" aria-hidden="true" />}
+          </a>
+        );
+      })
+    }
+    <span class="divider" aria-hidden="true"></span>
+    <ThemeToggle />
+  </div>
+</nav>
+
+<style>
+  .nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .logo {
+    font-family: var(--serif);
+    font-size: 21px;
+    font-weight: 500;
+    line-height: 26px;
+    letter-spacing: -0.015em;
+  }
+
+  .links {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 16px;
+  }
+
+  .links a {
+    position: relative;
+    color: var(--muted);
+    transition: color 150ms ease;
+  }
+
+  .links a:hover,
+  .links a[aria-current="page"] {
+    color: var(--text);
+  }
+
+  /* The underline is its own element so it can slide between pages
+     with a cross-document view transition (see global.css). */
+  .indicator {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -5px;
+    height: 1px;
+    background: var(--accent);
+    view-transition-name: nav-indicator;
+  }
+
+  .divider {
+    width: 1px;
+    height: 12px;
+    margin-left: 4px;
+    margin-right: -12px;
+    background: var(--line);
+  }
+
+  @media (max-width: 520px) {
+    .logo {
+      font-size: 18px;
+    }
+
+    .links {
+      gap: 14px;
+      font-size: 12px;
+    }
+
+    .divider {
+      display: none;
+    }
+  }
+</style>

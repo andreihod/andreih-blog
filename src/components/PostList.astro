@@ -1,0 +1,117 @@
+---
+import Dither from "./Dither.astro";
+import { postSeed, postUrl, formatShort, splitTitle, type Post } from "../lib/posts";
+
+interface Props {
+  posts: Post[];
+}
+
+const years = Map.groupBy(Astro.props.posts, (post) => post.data.date.getUTCFullYear());
+---
+
+{
+  [...years].map(([year, items]) => (
+    <section class="year" aria-label={String(year)}>
+      <h2 class="year-label">{year}</h2>
+      <ol class="items">
+        {items.map((post) => {
+          const [before, emphasis, after] = splitTitle(post.data.title, post.data.emphasis);
+          return (
+            <li>
+              <a class="item" href={postUrl(post)} data-dither-host>
+                <Dither seed={postSeed(post)} width={96} height={60} cols={48} interactive />
+                <span class="title">
+                  {before}
+                  {emphasis && <em>{emphasis}</em>}
+                  {after}
+                </span>
+                <time class="date" datetime={post.data.date.toISOString()}>
+                  {formatShort(post.data.date)}
+                </time>
+              </a>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+  ))
+}
+
+<style>
+  .year {
+    display: flex;
+    gap: 24px;
+    padding: 8px 0 40px;
+    border-top: 1px solid var(--line);
+  }
+
+  .year-label {
+    flex-shrink: 0;
+    width: 64px;
+    margin: 0;
+    padding-top: 24px;
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 16px;
+    color: var(--accent);
+  }
+
+  .items {
+    flex: 1;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 12px 0;
+  }
+
+  .title {
+    flex: 1;
+    font-size: 22px;
+    line-height: 28px;
+    letter-spacing: -0.01em;
+    transition: color 200ms ease;
+  }
+
+  .title em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .item:hover .title,
+  .item:focus-visible .title {
+    color: var(--accent);
+  }
+
+  .date {
+    flex-shrink: 0;
+    width: 56px;
+    font-family: var(--mono);
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--muted);
+    text-align: right;
+  }
+
+  @media (max-width: 560px) {
+    .year {
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .year-label {
+      padding-top: 16px;
+    }
+
+    .title {
+      font-size: 19px;
+      line-height: 25px;
+    }
+  }
+</style>

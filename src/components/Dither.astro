@@ -1,0 +1,53 @@
+---
+interface Props {
+  seed: number;
+  /** Displayed size in CSS pixels; only the ratio matters when `fluid`. */
+  width: number;
+  height: number;
+  /** Number of dither cells across. */
+  cols: number;
+  /** Width of the field in its own units; larger values make smaller blobs. */
+  field?: number;
+  fadeX?: number;
+  fadeY?: number;
+  interactive?: boolean;
+  /** Settle this many ms after the pointer stops moving (0 = stay alive while hovered). */
+  idle?: number;
+  fluid?: boolean;
+  class?: string;
+}
+
+const { seed, width, height, cols, field = 160, fadeX, fadeY, interactive = false, idle, fluid = false, class: className } =
+  Astro.props;
+---
+
+<canvas
+  class:list={["dither", { fluid }, className]}
+  style={fluid ? `aspect-ratio: ${width} / ${height}` : `width: ${width}px; height: ${height}px`}
+  data-dither
+  data-seed={seed}
+  data-cols={cols}
+  data-field={field}
+  data-aspect={height / width}
+  data-fade-x={fadeX}
+  data-fade-y={fadeY}
+  data-interactive={interactive ? "" : undefined}
+  data-idle={idle}
+  aria-hidden="true"></canvas>
+
+<script>
+  import { initDither } from "../scripts/dither";
+  initDither();
+</script>
+
+<style>
+  .dither {
+    flex-shrink: 0;
+    image-rendering: pixelated;
+  }
+
+  .fluid {
+    width: 100%;
+    height: auto;
+  }
+</style>

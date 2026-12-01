@@ -1,0 +1,26 @@
+---
+import Base from "../../layouts/Base.astro";
+import PostList from "../../components/PostList.astro";
+import TagCloud from "../../components/TagCloud.astro";
+import { getPosts } from "../../lib/posts";
+
+const posts = await getPosts();
+---
+
+<Base title="Blog" description="All posts by Andrei Hodecker, newest first.">
+  <div class="column">
+    <header class="page-header posts-header">
+      <p class="label" style="margin:0">Blog</p>
+      <h1 class="display">Everything I've written, <em>newest first</em>.</h1>
+      <TagCloud posts={posts} />
+    </header>
+
+    <PostList posts={posts} />
+  </div>
+</Base>
+
+<style>
+  .posts-header {
+    padding-top: 120px;
+  }
+</style>
